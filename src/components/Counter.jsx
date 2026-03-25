@@ -1,41 +1,59 @@
 import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { decrement, increment, incrementByAmount, reset } from '../redux/slice/counterSlice'
+import { useRef } from 'react'
 
 function Counter() {
+  const {count} =useSelector(state=>state.counterReducer)
+  const dispatch =useDispatch()
+  const inputRef =useRef()
+
+  const handleIncrement =()=>{
+    const amount =inputRef.current.value
+    if(amount){
+      dispatch(incrementByAmount(+amount))
+      inputRef.current.value=""
+    }else{
+      alert("Enter valid amount")
+    }
+  }
     return (
         <div className=" bg-dark container-fluid vh-100 justify-content-center align-items-center">
       <div className="card bg-dark text-white p-4 text-center">
         
-        {/* Counter Value */}
-        <h1 style={{ fontSize: "80px" }}>0</h1>
-
-        {/* Buttons */}
-        <div className="d-flex justify-content-center gap-3 my-3">
-          <button className="btn btn-warning" >
-            Decrement
-          </button>
-
-          <button className="btn btn-danger" >
-            Reset
-          </button>
-
-          <button className="btn btn-success" >
-            Increment
-          </button>
-        </div>
-
-        {/* Input + Increment by Amount */}
-        <div className="d-flex justify-content-center gap-3 mt-3">
-          <input
-            type="number"
-            className="form-control w-50"
-            placeholder="Enter the amount to be incremented!!!"
-            
-          />
-
-          <button className="btn btn-primary" >
-            Increment by Amount
-          </button>
-        </div>
+      <div className=' align-items-center justify-content-center'>
+          {/* Counter Value */}
+          <h1 style={{ fontSize: "80px" }}>{count}</h1>
+  
+          {/* Buttons */}
+          <div className="d-flex justify-content-center gap-3 my-3">
+            <button onClick={()=>dispatch(decrement())} className="btn btn-warning" >
+              Decrement
+            </button>
+  
+            <button onClick={()=>dispatch(reset())} className="btn btn-danger" >
+              Reset
+            </button>
+  
+            <button onClick={()=>dispatch(increment())} className="btn btn-success" >
+              Increment
+            </button>
+          </div>
+  
+          {/* Input + Increment by Amount */}
+          <div className="d-flex justify-content-center gap-3 mt-3">
+            <input ref={inputRef}
+              type="number"
+              className="form-control w-50"
+              placeholder="Enter the amount to be incremented!!!"
+              
+            />
+  
+            <button onClick={handleIncrement} className="btn btn-primary" >
+              Increment by Amount
+            </button>
+          </div>
+      </div>
 
       </div>
     </div>
